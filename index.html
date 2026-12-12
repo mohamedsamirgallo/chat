@@ -185,7 +185,7 @@
       <textarea id="input" rows="1" placeholder="اكتب رسالتك هنا…" autocomplete="off" enterkeyhint="send"></textarea>
       <button class="send" id="sendBtn" type="submit" aria-label="إرسال">➤</button>
     </form>
-    <p class="hint">من غير تسجيل ولا فلوس • موديل مجاني مفتوح</p>
+    <p class="hint">من غير تسجيل ولا فلوس • موديل مجاني مفتوح • رسالة كل ٤٥ ثانية تقريبًا (١٠٠ في اليوم)</p>
   </div>
 </div>
 
@@ -539,7 +539,9 @@
 
   function friendlyError(e){
     var msg = (e && e.message) || "";
+    if(/402/.test(msg)) return "الخدمة المجانية بتسمح برسالة كل ٤٥ ثانية تقريبًا و١٠٠ رسالة في اليوم. استنى شوية وحاول تاني.";
     if(/429/.test(msg)) return "الخدمة المجانية مشغولة شوية دلوقتي. استنى ثواني وحاول تاني.";
+    if(/413/.test(msg)) return "الرسالة طويلة على الخدمة المجانية. قسّمها على أكتر من رسالة.";
     if(/5\d\d/.test(msg)) return "السيرفر المجاني وقع لحظة. حاول تاني بعد شوية.";
     if(/Failed to fetch|NetworkError|load failed/i.test(msg))
       return "مفيش اتصال بالخدمة. اتأكد من النت وحاول تاني.";
